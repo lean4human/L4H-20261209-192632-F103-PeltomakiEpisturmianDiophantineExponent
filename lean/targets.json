@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192632-F103-PeltomakiEpisturmianDiophantineExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a finite alphabet and let $\\Delta=y_1y_2\\cdots$ be an infinite word over $A$. Write $w^{(+)}$ for the shortest palindrome having $w$ as a prefix. Starting from $u_1=\\varepsilon$, put $u_{k+1}=(u_k y_k)^{(+)}$. The words $u_k$ converge to the standard episturmian word $c_\\Delta$. A one-sided infinite word $t$ over $A$ is episturmian with directive word $\\Delta$ if $t$ and $c_\\Delta$ have the same finite contiguous factors, and it is aperiodic if it is not ultimately periodic.\n\nFor an aperiodic episturmian word, write $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ in maximal constant runs, with $a_k\\ge 1$ and $x_k\\ne x_{k+1}$. The partial quotients of $t$ are the run lengths $a_k$.\n\nThe Diophantine exponent $\\operatorname{dio}(t)$ is the supremum, allowing $+\\infty$, of the real numbers $\\rho$ for which $t$ has arbitrarily long prefixes of the form $UV^e$ satisfying\n$$\\frac{|UV^e|}{|U|+|V|}\\ge \\rho.$$\nHere $U$ and $V$ are finite words, $V\\ne\\varepsilon$, and the fractional power $V^e$ is a finite prefix of $VV\\cdots$ of length $e|V|$, with $e\\ge 1$.\n\nDoes the following equivalence hold for every aperiodic episturmian word $t$?\n$$\\operatorname{dio}(t)<+\\infty\\quad\\Longleftrightarrow\\quad (a_k)_{k\\ge 1}\\text{ is bounded}$$",
+          "title": "Finiteness of the Diophantine exponent of aperiodic episturmian words (Peltomäki’s Conjecture 8.4)",
+          "value": "The criterion determines whether the Diophantine exponent is finite from a uniform bound on the directive word’s run lengths."
+        },
+        "zh": {
+          "statement": "设 $A$ 是有限字母表，$\\Delta=y_1y_2\\cdots$ 是 $A$ 上的无限词。用 $w^{(+)}$ 表示以 $w$ 为前缀的最短回文。从 $u_1=\\varepsilon$ 开始，令 $u_{k+1}=(u_k y_k)^{(+)}$。这些词 $u_k$ 的极限给出标准上斯图姆词 $c_\\Delta$。如果 $A$ 上的单侧无限词 $t$ 与 $c_\\Delta$ 有相同的有限连续因子，就称 $t$ 是指令词为 $\\Delta$ 的上斯图姆词。这里的非周期指非最终周期。\n\n对非最终周期的上斯图姆词，将 $\\Delta$ 按极大的同字母连续段写成 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$，其中 $a_k\\ge 1$ 且 $x_k\\ne x_{k+1}$。段长 $a_k$ 就是 $t$ 的部分商。\n\n$t$ 的丢番图指数 $\\operatorname{dio}(t)$ 是满足以下条件的实数 $\\rho$ 的上确界，允许取值 $+\\infty$。$t$ 有任意长的形如 $UV^e$ 的前缀，使得\n$$\\frac{|UV^e|}{|U|+|V|}\\ge \\rho.$$\n这里 $U$ 和 $V$ 是有限词，$V\\ne\\varepsilon$，分数幂 $V^e$ 是 $VV\\cdots$ 的长度为 $e|V|$ 的有限前缀，且 $e\\ge 1$。\n\n下列等价关系是否对每个非最终周期的上斯图姆词 $t$ 都成立？\n$$\\operatorname{dio}(t)<+\\infty\\quad\\Longleftrightarrow\\quad (a_k)_{k\\ge 1}\\text{ 有界}$$",
+          "title": "非最终周期上斯图姆词的丢番图指数有限性（Peltomäki 猜想 8.4）",
+          "value": "这一判据把丢番图指数是否有限归结为指令词的连续段长度是否一致有界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "arXiv:2103.08351v3, §8, Conjecture 8.4, p. 46. See Definition 1.1 (p. 3), §2 (p. 4), and §3–3.1 and equation (2) (pp. 4–5). Theorem 6.6 (p. 32) treats the regular case.",
+        "path": "README.md",
+        "prior_credit": "Peltomäki proves the equivalence for regular episturmian words in Theorem 6.6. Conjecture 8.4 asks for the equivalence for all aperiodic episturmian words. TrureTuring’s D5.S1.Words.Episturmian.DiophantineExponentCriterion.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the full conjecture.",
+        "revision": "dc09a3d9423103d709af6fa2e1e8185f0edf38b0",
+        "sha256": "351194c0a75c481d4bc51def48a76eacc5ce5a0ed7471b4d6e8173700673fc5d"
+      },
+      "state": "preparing",
+      "target_digest": "1c05c9737e432089ead94886012d2b91e1eb3b6fdc28ccb62bb35e939a132a1e"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "这一判据把丢番图指数是否有限归结为指令词的连续段长度是否一致有界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty alphabet admits no streams and singleton streams are periodic. The leading word in a prefix may be empty and the repeated word must be nonempty.",
+        "correspondence": {
+          "conclusion": "The Diophantine exponent is finite if and only if a single finite bound controls all partial quotients.",
+          "correspondence": "Maximal run bounds and uniform distances to the next different letter are interconvertible. Modular list indexing gives the fractional powers and length cutoffs express arbitrarily long prefixes.",
+          "definitions": "Definition 1.1 and sections two through three point one give the prefix ratio, fractional powers, aperiodicity, palindromic closure, factor language and directive run lengths.",
+          "hypotheses": "The word and its directive are one-sided streams on a finite alphabet, the word and the standard word have equal factor languages, and the word has no periodic tail.",
+          "reviewer": "site-review-aA6YfNfXBaVXoSMsx5KK6sWH_3DvUT7JVwXE-5Gf904",
+          "scope": "The target covers every aperiodic episturmian word from Conjecture 8.4. Theorem 6.6 covers regular words. The fixed Trureturing result covers the full conjecture.",
+          "source_statement": "Jarkko Peltomäki states Conjecture 8.4, the finiteness equivalence for every aperiodic episturmian word, in section eight on page 46 of arXiv version three."
+        },
+        "dependencies": "The target uses Mathlib and its own definitions. The fixed Trureturing result is cited separately by the proof candidate.",
+        "domains": "Finite alphabets can be relabelled by the finite type of their cardinalities. Natural numbers index streams and the supremum uses extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "12eb2e80c20b14166832200f891a170e463565c37fe44e01642d33a519eba49f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73ca824a00ec0beb41f32968d31af20e52b214d66a0cbbfa0f58a570061474cc"
+        },
+        "nonvacuity": "The standard Fibonacci word has an alternating directive and is aperiodic. Every infinite word also gives an admissible threshold of one by using a prefix as the repeated block once.",
+        "preparer": "site-publication-dc09a3d9423103d709af6fa2e1e8185f0edf38b0",
+        "reviewer": "site-review-aA6YfNfXBaVXoSMsx5KK6sWH_3DvUT7JVwXE-5Gf904",
+        "source_sha256": "351194c0a75c481d4bc51def48a76eacc5ce5a0ed7471b4d6e8173700673fc5d",
+        "target_digest": "1c05c9737e432089ead94886012d2b91e1eb3b6fdc28ccb62bb35e939a132a1e"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "dc09a3d9423103d709af6fa2e1e8185f0edf38b0",
         "sha256": "351194c0a75c481d4bc51def48a76eacc5ce5a0ed7471b4d6e8173700673fc5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c05c9737e432089ead94886012d2b91e1eb3b6fdc28ccb62bb35e939a132a1e"
     }
   }

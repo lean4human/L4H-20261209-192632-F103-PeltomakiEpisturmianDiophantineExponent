@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The construction starts at zero in Lean and at one in the paper. The empty alphabet admits no directive stream.",
+      "clause": "alphabet-and-closure",
+      "conclusion": "The initial central word is empty. The letter at position n is taken from the central word at index n plus one, whose length suffices.",
+      "definitions": "The closure chooses a palindrome at the least length having the given word as a prefix. Appending the reverse gives a witness.",
+      "dependencies": "Mathlib supplies finite lists, the palindrome of a word followed by its reversal and the least natural witness operation.",
+      "hypotheses": "A directive supplies a letter at each natural index. The previous central word is retained as a prefix of the next closure.",
+      "nonvacuity": "The alternating binary directive yields the standard Fibonacci word and gives an instance of the construction.",
+      "quantifiers": "The statement quantifies over every finite alphabet size and every stream of directive letters using that alphabet.",
+      "scope_and_credit": "The construction follows section three on pages four and five of Peltomäki’s paper and covers regular and nonregular directives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list occurs at index zero in every word because its internal index type has no elements.",
+      "clause": "factor-language",
+      "conclusion": "Set equality supplies both inclusions, which is exactly the definition of episturmian with the given directive.",
+      "definitions": "The language consists of all finite consecutive blocks at arbitrary starting positions of a one-sided infinite word.",
+      "dependencies": "Occurrence uses natural offsets and bounded list indexing. The standard word uses the central prefix construction.",
+      "hypotheses": "The first hypothesis equates the candidate word’s factor language with the standard word’s language for the chosen directive.",
+      "nonvacuity": "The standard word has its own factor language, and other streams are admitted whenever they share all finite factors.",
+      "quantifiers": "Occurrence of each finite list asks for a starting index with letter agreement at every valid index of the list.",
+      "scope_and_credit": "Peltomäki defines this condition on page five for all episturmian words with the indicated directive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting index can be zero and the positive period can be one. A zero period could only give trivial agreement.",
+      "clause": "aperiodicity",
+      "conclusion": "The negation expresses exactly the absence of a periodic tail and thereby the paper’s aperiodic hypothesis.",
+      "definitions": "A tail satisfying the stated agreement repeats the nonempty block of the period length from its starting index.",
+      "dependencies": "The predicate uses natural index addition and letter equality. Section three relates aperiodicity to the directive tail.",
+      "hypotheses": "The tail condition applies to the candidate stream whose language agrees with the standard word’s language.",
+      "nonvacuity": "The standard Fibonacci word has an alternating binary directive and is aperiodic by the characterization on page five.",
+      "quantifiers": "The negated existential asks for a common starting index and a positive period giving agreement at every later position.",
+      "scope_and_credit": "The definition is in Peltomäki’s section two, and Conjecture 8.4 explicitly keeps aperiodicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting inside a run only shortens the distance to the first different letter. A final constant tail would defeat any witness bound.",
+      "clause": "partial-quotients",
+      "conclusion": "A run bound K yields a strict distance bound K plus one. Applying a strict bound at run starts bounds every full run length.",
+      "definitions": "The positive partial quotients are the lengths of the maximal runs of consecutive equal directive letters.",
+      "dependencies": "Only natural distance and equality of directive letters are needed. Page five ensures the maximal runs of the relevant directives are finite.",
+      "hypotheses": "An aperiodic episturmian word has a directive that is not eventually constant, so every run has a following different letter.",
+      "nonvacuity": "Every run of the alternating binary directive has length one and finds a different letter at distance one.",
+      "quantifiers": "One bound applies to all directive positions. Each position has its own witness distance strictly below that bound.",
+      "scope_and_credit": "Peltomäki’s equation two in section three point one gives the partial quotient convention for Conjecture 8.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading list may be empty and the repeated part may consist of exactly one block. The denominator stays positive.",
+      "clause": "prefix-ratio",
+      "conclusion": "The numerator is the full prefix length. The denominator is the leading length plus one repeated block length.",
+      "definitions": "The repeated part cycles through the repeated list by indexing modulo its length. The full prefix begins at position zero.",
+      "dependencies": "Finite-list concatenation, modular indexing and real division implement the fractional power and the paper’s normalized ratio.",
+      "hypotheses": "The repeated list is nonempty and the repeated part contains at least one full copy. Total prefix length meets the chosen cutoff.",
+      "nonvacuity": "A nonempty prefix of at least the cutoff length taken as the repeated block once realizes ratio one with empty leading word.",
+      "quantifiers": "Every natural length cutoff allows new leading and repeated words and a new length for the repeated part.",
+      "scope_and_credit": "Definition 1.1 on page three and the fractional powers of section two on page four supply this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The supremum may be infinite. Use of nonnegative thresholds does not discard any possible finite supremum.",
+      "clause": "supremum",
+      "conclusion": "All real admissible thresholds below zero are dominated by the admissible threshold one, so restricting to nonnegative thresholds preserves the supremum.",
+      "definitions": "The extended nonnegative reals encode the supremum, with the top element representing an infinite Diophantine exponent.",
+      "dependencies": "Mathlib supplies nonnegative real numbers, their extended type and indexed suprema. Admissibility is defined in the target.",
+      "hypotheses": "The preceding predicate tests membership in the set of admissible thresholds using a nonempty repeated word.",
+      "nonvacuity": "Every infinite word admits threshold one by taking a sufficiently long prefix as one copy of a nonempty repeated word.",
+      "quantifiers": "The indexed supremum ranges over nonnegative real thresholds with a proof of admissibility at every length cutoff.",
+      "scope_and_credit": "The definition on page three gives the exponent whose finiteness is asked about in Peltomäki’s Conjecture 8.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Periodic words are outside the hypotheses. The definition retains the possibility of an infinite exponent for a word in scope.",
+      "clause": "finiteness-equivalence",
+      "conclusion": "Finite Diophantine exponent implies bounded partial quotients, and bounded partial quotients imply finite Diophantine exponent.",
+      "definitions": "Finiteness is strict inequality below the extended top value. The other side is a uniform bound on partial quotients.",
+      "dependencies": "The proposition uses local definitions and Mathlib. The fixed Trureturing proof supplies both implications in the proof candidate.",
+      "hypotheses": "The assumed equality of languages and absence of an ultimately periodic tail impose exactly the source’s two conditions.",
+      "nonvacuity": "The standard Fibonacci word supplies an aperiodic instance with bounded partial quotients. General directives remain allowed.",
+      "quantifiers": "All finite alphabet sizes, directives and word streams are quantified before imposing the two hypotheses and asserting the equivalence.",
+      "scope_and_credit": "Peltomäki posed the full conjecture on page forty-six. His Theorem 6.6 covers regular words and Trureturing proves the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73ca824a00ec0beb41f32968d31af20e52b214d66a0cbbfa0f58a570061474cc",
+  "repository": "lean4human/L4H-20261209-192632-F103-PeltomakiEpisturmianDiophantineExponent",
+  "reviewer_operation": "site-review-aA6YfNfXBaVXoSMsx5KK6sWH_3DvUT7JVwXE-5Gf904",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the entire assertion in Peltomäki’s Conjecture 8.4. They account for the alphabet and directive construction, equality of factor languages, exclusion of periodic tails, partial quotient bounds, the admissible prefix ratios and their extended supremum, and both implications. Definition 1.1 and sections two through three point one give the terms. Theorem 6.6 establishes the regular case and the fixed Trureturing declaration resolves the full conjecture.",
+  "source_digest": "351194c0a75c481d4bc51def48a76eacc5ce5a0ed7471b4d6e8173700673fc5d",
+  "target_id": "proposition"
+}
